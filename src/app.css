@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  /* Crisp Editorial Palette (Gallery Off-White + Carbon Ink + Crimson) */
+  --color-paper: #f9f8f6;
+  --color-paper-tint: #f1efea;
+  --color-rule: #dcd8d0;
+  --color-ink: #0e0e0d;
+  --color-ink-soft: #5c5954;
+  --color-press: #9e1b2b;
+  --color-press-bright: #e04f5f;
+  --color-charcoal: #121110;
+  --color-charcoal-soft: #1b1917;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(3rem, 8.6vw, 6.25rem);
+  --text-display: clamp(2.15rem, 5vw, 3.5rem);
+  --text-body: clamp(1rem, 0.96rem + 0.25vw, 1.09rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-press);
+    outline-offset: 3px;
+  }
+}
+
+.measure-editorial {
+  max-width: 58ch;
+  hanging-punctuation: first last;
+}
+
+/* Blank ruled lines for References section */
+.notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    var(--color-rule) 39px,
+    var(--color-rule) 40px
+  );
+  background-position: 0 8px;
+}
+
+/* Kinetic nav double-line label roll */
+.nav-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+.nav-roll-inner,
+.nav-roll-clone {
+  display: inline-block;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.group:hover .nav-roll-inner,
+.group:focus-visible .nav-roll-inner,
+.group:hover .nav-roll-clone,
+.group:focus-visible .nav-roll-clone {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-roll-inner,
+  .nav-roll-clone {
+    transition: none;
+  }
+  .group:hover .nav-roll-inner,
+  .group:focus-visible .nav-roll-inner,
+  .group:hover .nav-roll-clone,
+  .group:focus-visible .nav-roll-clone {
+    transform: none;
+  }
+}
